@@ -14,6 +14,8 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
+        ['Z'] = 'expand_all_nodes', -- 전체 폴더 펼치기
+        ['C'] = 'close_all_subnodes', -- 커서 아래 폴더만 모두 접기
       },
     },
   },
