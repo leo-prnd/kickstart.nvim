@@ -35,6 +35,8 @@
 | `cmd+shift+,` | 설정 다시 읽기 |
 | `cmd+shift+p` | 명령 팔레트 |
 
+폰트: D2Coding. Nerd Font 아이콘은 쓰지 않는다 (Neovim `vim.g.have_nerd_font = false`). neo-tree 는 이 값과 상관없이 Nerd Font 글자를 쓰므로 `lua/kickstart/plugins/neo-tree.lua` 에서 일반 유니코드 기호(폴더 `▸`/`▾`, git 상태 `M`·`A`·`U` 등)로 바꿔 두었다. Symbols Nerd Font 는 설치돼 있어 Ghostty `font-codepoint-map` 이 쓰지만, 다른 플러그인이 아이콘을 남겨도 깨지지 않게 하는 용도일 뿐이다.
+
 macOS 판 Ghostty 에는 세로 탭이 없다 (`gtk-tabs-location` 은 Linux 전용).
 
 ## 테마 (세 곳을 맞춘다)
