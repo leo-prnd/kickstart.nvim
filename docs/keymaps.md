@@ -61,6 +61,8 @@
 | `<Space>as` | 커서 위치 파일을 Claude 에 추가 |
 | `?` | 전체 키 목록 |
 
+트리 안에서도 `<Space>` 는 leader 로 동작한다 (neo-tree 기본의 `<Space>` 폴더 토글은 꺼 둠).
+
 ## Claude Code (claudecode.nvim)
 
 | 키 | 모드 | 동작 |

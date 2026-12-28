@@ -10,6 +10,11 @@ vim.pack.add {
 vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
 
 require('neo-tree').setup {
+  window = {
+    mappings = {
+      ['<space>'] = 'none', -- 트리 안에서도 <Space> 를 leader 로 쓰도록 기본 toggle_node 해제
+    },
+  },
   filesystem = {
     window = {
       mappings = {
