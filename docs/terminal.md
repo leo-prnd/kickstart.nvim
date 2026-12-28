@@ -64,6 +64,32 @@ macOS 판 Ghostty 에는 세로 탭이 없다 (`gtk-tabs-location` 은 Linux 전
 - 인라인 코드·코드 블록 전용 색 이름은 없다. 인라인 코드가 `permission` 색을 따른다는 추정이 있지만 확인하지 않았다.
 - 터미널 제목을 끄려면 환경변수 `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` (쓰지 않는 중).
 
+## Claude Code 구성 정리 (2026-12-28)
+
+스킬·플러그인·MCP 가 많아지면 스킬 설명이 잘려 자동으로 불리지 않고, 비슷한 도구가 겹쳐 엉뚱한 것이 골라진다. 그래서 **최근 4주 동안 실제로 쓴 것만** 남겼다. 사용 여부는 `~/.claude/history.jsonl` 의 `/스킬명` 입력과 `~/.claude/projects/**/*.jsonl` 대화 기록의 도구 호출로 셌다 (대화 기록은 최근 몇 주치만 남는다).
+
+| 구분 | 전 → 후 | 남은 것 |
+|---|---|---|
+| 전역 스킬 (`~/.claude/skills`) | 약 60 → 9 | 회사 저장소에서 링크한 업무 스킬만 |
+| 플러그인 | 12 → 6 | slack, atlassian, datadog, figma, pyright-lsp, lua-lsp |
+| MCP (직접 등록) | 9 → 3 | sentry, notion, figma-remote-mcp |
+
+제거한 것과 이유:
+
+- **gstack** (스킬 28 개): 대부분 한 번도 안 씀. 링크를 지우고 원본 폴더는 휴지통으로 옮겼다.
+- **오래되거나 일회성인 스킬**: 새 버전으로 대체됐거나 특정 작업용이던 것. 링크로 걸린 것은 원본 저장소에 남아 있다.
+- **플러그인**: sentry (같은 Sentry 를 MCP 로 따로 씀), context7 (미사용·미로그인), swift-lsp (Swift 코드 없음), browser-use (Claude in Chrome 과 겹침), skill-creator, gitkraken-hooks (도구 호출마다 `gk` 실행).
+- **MCP**: serena, image-viewer (미사용), playwright (Claude in Chrome 으로 대체), github (`gh` CLI 를 훨씬 많이 씀), 폴더별로 켜지던 예전 Figma 데스크톱 서버와 중복 notion.
+- 기타: 상위 폴더에 있던 공용 `CLAUDE.md` (저장소별 규칙과 충돌), 쓰지 않는 개인 명령, 잡동사니 파일.
+
+되돌리기:
+
+- 스킬: `ln -s <원본 스킬 폴더> ~/.claude/skills/<이름>`. 직접 만든 스킬 폴더는 휴지통에서 꺼낸다.
+- 플러그인: `/plugin` 화면에서 다시 설치.
+- MCP: `claude mcp add` 로 다시 등록.
+
+claude.ai 계정의 커넥터(Google Drive 등)는 여기서 관리하지 않는다. 로그인 안 된 커넥터는 claude.ai 설정 → Connectors 에서 끈다.
+
 ## Raycast
 
 Ghostty 탭 목록을 띄우는 용도. `brew install --cask raycast` 로 설치했다.
