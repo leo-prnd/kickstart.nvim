@@ -11,6 +11,7 @@
 - `lua/kickstart/plugins/`: kickstart 선택 모듈. `init.lua` 끝의 `require` 로 켠다.
 - `lua/custom/plugins/`: 직접 추가하는 플러그인은 여기에 파일로 둔다.
 - `nvim-pack-lock.json`: 플러그인 버전 고정. 플러그인을 추가·업데이트하면 함께 커밋한다.
+- `docs/keymaps.md`: 단축키 문서. 키맵을 바꾸면 함께 갱신한다.
 
 ## 변경 후 확인
 
