@@ -251,6 +251,24 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  -- Reload files changed outside Neovim (e.g. by an AI agent)
+  --  `autoread` only applies when Neovim checks the file, so run `:checktime`
+  --  when focus returns, when entering a buffer, and when the cursor rests.
+  --  See `:help 'autoread'` and `:help :checktime`
+  vim.o.autoread = true
+  vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'CursorHoldI', 'TermLeave' }, {
+    desc = 'Reload files changed outside Neovim',
+    group = vim.api.nvim_create_augroup('kickstart-autoread', { clear = true }),
+    callback = function()
+      if vim.fn.getcmdwintype() == '' then vim.cmd 'checktime' end
+    end,
+  })
+  vim.api.nvim_create_autocmd('FileChangedShellPost', {
+    desc = 'Notify when a file was reloaded',
+    group = 'kickstart-autoread',
+    callback = function(args) vim.notify(('Reloaded %s (changed on disk)'):format(vim.fn.fnamemodify(args.file, ':t')), vim.log.levels.INFO) end,
+  })
 end
 
 -- ============================================================
@@ -1023,7 +1041,7 @@ do
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
   -- For independent modules, uncomment the convenience loader:
-  -- require 'custom.plugins'
+  require 'custom.plugins'
   --
   -- `custom.plugins` automatically loads files from that directory, but their
   -- order is unspecified. If plugins depend on each other, keep them in the same
