@@ -90,6 +90,20 @@ macOS 판 Ghostty 에는 세로 탭이 없다 (`gtk-tabs-location` 은 Linux 전
 
 claude.ai 계정의 커넥터(Google Drive 등)는 여기서 관리하지 않는다. 로그인 안 된 커넥터는 claude.ai 설정 → Connectors 에서 끈다.
 
+## `~/Workspace` 정리 (2026-12-28)
+
+작업 하나 = worktree 하나로 일하다 보니 worktree 와 오래된 사본이 쌓였다. 항목 약 110 개 → 16 개 (업무 저장소 14 개 + 메모 2 개), worktree 약 100 개를 정리했다.
+
+원칙:
+
+- **지우지 않고 휴지통으로 옮긴다.** 커밋 안 된 변경·로컬에만 있는 커밋도 휴지통에서 되살릴 수 있다. 며칠 써 보고 비운다.
+- **worktree 는 PR 이 머지(또는 닫힘)됐거나 기본 브랜치에 이미 들어갔고, 커밋 안 된 변경이 없는 것만** 지운다. 판정은 `gh pr list --state merged --author @me` 와 `git merge-base --is-ancestor`. 브랜치는 남긴다.
+- **실행 중인 프로세스가 쓰는 폴더는 건너뛴다.** `lsof -a -d cwd -Fn` 로 각 프로세스의 현재 폴더를 모아 대조한다. Claude 세션이 잠근 worktree(`git worktree list` 의 `locked`)도 건너뛴다.
+- 서브모듈이 있는 worktree 는 `git worktree remove` 가 거부한다. `--force` 대신 변경이 없는지 확인한 뒤 폴더를 휴지통으로 옮기고 `git worktree prune` 한다.
+- 업무 도구가 따로 관리하는 worktree(내용이 master 에 들어가도 늘 "커밋 안 됨"으로 보이는 것)는 git 상태로 판단하지 않고 그 도구의 정리 기능에 맡긴다.
+- 지우거나 이름을 바꾸기 전에 **그 경로를 참조하는 곳**을 찾는다: `~/.claude` 의 스킬 링크, 업무 도구 설정 파일, `~/.zshrc`, Orca 저장소 등록, Claude 대화 기록 폴더(`~/.claude/projects/-Users-...`). 원격 저장소 이름과 다른 폴더 이름은 팀 문서·스킬의 경로와 어긋나므로 바꾸지 않는다.
+- 비밀번호·DB 덤프로 보이는 파일은 열지 않고 옮겼다. 셸 설정에 평문으로 있던 API 키도 지웠다. 비밀값은 비밀번호 관리자에 둔다.
+
 ## Raycast
 
 Ghostty 탭 목록을 띄우는 용도. `brew install --cask raycast` 로 설치했다.
