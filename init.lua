@@ -441,18 +441,27 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'folke/tokyonight.nvim' }
+  -- Modus Operandi: light theme built for WCAG AAA contrast (7:1). Matches Ghostty's `theme = Modus Operandi`.
+  vim.pack.add { gh 'miikanissi/modus-themes.nvim' }
   ---@diagnostic disable-next-line: missing-fields
-  require('tokyonight').setup {
+  require('modus-themes').setup {
+    style = 'modus_operandi', -- 'modus_vivendi' is the dark variant
+    variants = { modus_operandi = 'tinted' }, -- warm off-white background, less glare than 'default'
     styles = {
       comments = { italic = false }, -- Disable italics in comments
     },
+    -- Follow the original (Emacs) Modus design for markdown code, which this port misses:
+    -- code blocks on bg-dim, inline code in fg-prose-code (green-cooler) with no background.
+    -- Without this, blocks blend into the page and inline code mixes treesitter blue with teal.
+    on_highlights = function(hl, c)
+      hl.RenderMarkdownCode = { bg = c.bg_dim }
+      hl.RenderMarkdownCodeInline = { fg = c.green_cooler }
+      hl['@markup.raw.markdown_inline'] = { fg = c.green_cooler }
+    end,
   }
 
-  -- Load the colorscheme here.
-  -- Like many other themes, this one has different styles, and you could load
-  -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  vim.cmd.colorscheme 'tokyonight-day'
+  vim.o.background = 'light' -- the theme does not set this; other plugins read it
+  vim.cmd.colorscheme 'modus_operandi'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
